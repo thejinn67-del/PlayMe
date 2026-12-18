@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PLAYME</title>
+<meta name="claude:search" content="PLAYME is a game platform where you make a username account, publish your own browser games with an icon, thumbnail and trailer, and play games from others. Includes a stats dashboard and a player with mouse lock for first-person games. Similar to Roblox or itch.io in spirit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e1013;--sf:#15181d;--sf2:#1c2027;--tx:#e8eaee;--mu:#8a93a2;--bd:#272c35;--ac:#4f8cff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}h1,h2,h3{margin:0;font-weight:650}
+header{display:flex;align-items:center;gap:22px;padding:10px 24px;min-height:60px;background:var(--sf);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:.06em;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--ac);color:#fff;font-size:9px;padding-left:1px}.logo span{color:var(--ac)}
+nav{display:flex;gap:2px}nav a{padding:8px 12px;border-radius:8px;font-weight:550;color:var(--mu)}nav a:hover{color:var(--tx)}nav a.on{color:var(--tx);background:var(--sf2)}
+#q,input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;width:100%;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+input[type=file]{padding:7px;color:var(--mu)}input[type=file]::file-selector-button{font:inherit;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px 10px;margin-right:10px;cursor:pointer}
+#q{flex:1;min-width:140px;max-width:300px;margin-left:auto;width:auto}
+.btn{font:inherit;font-weight:600;border:1px solid var(--ac);border-radius:8px;padding:9px 16px;background:var(--ac);color:#fff;cursor:pointer}.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--tx);border-color:var(--bd)}.btn.ghost:hover{background:var(--sf2);filter:none}.btn.big{padding:12px 30px;font-size:15px}.btn:disabled{opacity:.5}
+#ua{display:flex;align-items:center;gap:10px}.av{width:30px;height:30px;border-radius:50%;background:var(--sf2);border:1px solid var(--bd);display:grid;place-items:center;font-weight:700;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:28px 24px 64px}
+.hero{background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:10px;padding:26px 28px;margin-bottom:30px}.hero h1{font-size:24px;letter-spacing:-.2px}.hero p{margin:6px 0 18px;color:var(--mu);max-width:520px}
+.sec{margin:28px 0 14px;font-size:16px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;overflow:hidden;transition:border-color .15s}.card:hover{border-color:var(--mu)}
+.th{aspect-ratio:16/9;overflow:hidden}.th img,.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.ci{display:flex;gap:10px;padding:11px 12px;align-items:center}.ci>div{min-width:0}.ci img,.ic{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none}.ci b{display:block;line-height:1.25;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}small,.mu{color:var(--mu)}
+.empty{text-align:center;padding:56px 20px;background:var(--sf);border:1px dashed var(--bd);border-radius:12px;color:var(--mu)}.empty h2{color:var(--tx);margin-bottom:6px}.empty .btn{margin-top:14px}
+.gp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}@media(max-width:800px){.gp{grid-template-columns:1fr}}
+.media{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:22px}.box .ic{width:56px;height:56px;border-radius:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--sf2);color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}.tile{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px 18px}.tile b{font-size:26px;font-weight:700;display:block}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--sf)}table{width:100%;border-collapse:collapse}td,th{padding:11px 16px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-weight:600}tr:last-child td{border-bottom:0}
+form,.f{display:grid;gap:16px;max-width:640px}label{font-weight:600;font-size:13px;display:grid;gap:6px}label small{font-weight:400}.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:auto;accent-color:var(--ac)}
+.pv{max-height:90px;border-radius:8px;margin-top:4px;justify-self:start}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx);padding:26px;width:min(360px,92vw)}dialog::backdrop{background:#000a}dialog .f{gap:10px}.err{color:#ff7b7b;min-height:18px;margin:0;font-size:13px}
+.player{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}.pbar{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--sf);border-bottom:1px solid var(--bd);flex-wrap:wrap}.hint{flex:1;color:var(--mu);font-size:13px}.stage{flex:1;min-height:0;background:#000}.stage iframe{width:100%;height:100%;border:0;display:block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--bd);color:var(--tx);padding:11px 18px;border-radius:10px;z-index:99}
+</style></head><body>
+<header><a class="logo" href="#home"><i>▶</i>PLAY<span>ME</span></a>
+<nav><a href="#home" data-t="home">Home</a><a href="#stats" data-t="stats">Stats</a><a href="#upload" data-t="upload">Upload</a></nav>
+<input id="q" placeholder="Search games" aria-label="Search games"><div id="ua"></div></header>
+<main id="app"></main>
+<dialog id="am"><div class="f"><h2 id="at"></h2><input id="un" placeholder="Username" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><p class="err" id="ae"></p><button class="btn" id="ab"></button><button class="btn ghost" id="as"></button><button class="btn ghost" onclick="$('#am').close()">Cancel</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const E=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x.startsWith('on'))e[x]=v;else e.setAttribute(x,v)}e.append(...k);return e};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const toast=t=>{const e=E('div',{class:'toast'},t);document.body.append(e);setTimeout(()=>e.remove(),3200)};
+const n=x=>x>=1e6?(x/1e6).toFixed(1)+'M':x>=1e3?(x/1e3).toFixed(1)+'K':''+x;
+const url=b=>b?URL.createObjectURL(b):'';
+const art=g=>{const h=Math.abs([...g.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%40;return`background:color-mix(in srgb,var(--ac) ${8+h}%,var(--sf2))`};
+const L=g=>Object.values(g.votes).filter(v=>v>0).length,D=g=>Object.values(g.votes).filter(v=>v<0).length;
+const rate=g=>{const t=L(g)+D(g);return t?Math.round(L(g)/t*100)+'% liked':'New'};
+// ---- storage for games (IndexedDB) ----
+let db;const open=()=>new Promise((r,j)=>{const q=indexedDB.open('playme',1);q.onupgradeneeded=()=>q.result.createObjectStore('games',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const tx=(m,f)=>new Promise((r,j)=>{const t=db.transaction('games',m),q=f(t.objectStore('games'));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>j(t.error)});
+const all=()=>tx('readonly',s=>s.getAll()),get=id=>tx('readonly',s=>s.get(id)),put=g=>tx('readwrite',s=>s.put(g)),del=id=>tx('readwrite',s=>s.delete(id));
+// ---- accounts (username + password, no email) ----
+let me=ls.get('pm_me',null),mode='up';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function authUI(m){mode=m||mode;$('#at').textContent=mode=='up'?'Create your account':'Welcome back';$('#ab').textContent=mode=='up'?'Sign up':'Log in';$('#as').textContent=mode=='up'?'I already have an account':'Create a new account';$('#ae').textContent='';if(!$('#am').open)$('#am').showModal()}
+$('#as').onclick=()=>authUI(mode=='up'?'in':'up');
+$('#ab').onclick=async()=>{const name=$('#un').value.trim(),pw=$('#pw').value,key=name.toLowerCase(),us=ls.get('pm_users',{}),er=t=>$('#ae').textContent=t;
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(name))return er('Username: 3–20 letters, numbers or _');if(pw.length<6)return er('Password needs 6+ characters');
+ try{if(mode=='up'){if(us[key])return er('That username is taken');const salt=Math.random().toString(36).slice(2);us[key]={name,salt,h:await sha(salt+pw),joined:Date.now(),secs:0,played:0};ls.set('pm_users',us)}
+ else{const u=us[key];if(!u||u.h!==await sha(u.salt+pw))return er('Wrong username or password')}}catch{return er('Could not sign in on this browser')}
+ me={name:us[key].name,key};ls.set('pm_me',me);$('#am').close();$('#pw').value='';head();route();toast('Hi '+me.name+'!')};
+const logout=()=>{me=null;ls.set('pm_me',null);head();route()};
+function head(){const u=$('#ua');u.replaceChildren(...(me?[E('div',{class:'av'},me.name[0].toUpperCase()),E('b',{},me.name),E('button',{class:'btn ghost',onclick:logout},'Log out')]:[E('button',{class:'btn ghost',onclick:()=>authUI('in')},'Log in'),E('button',{class:'btn',onclick:()=>authUI('up')},'Sign up')]))}
+const gate=(m,t)=>m.append(E('div',{class:'empty'},E('h2',{},t),E('p',{class:'mu'},'Accounts only need a username and password. No email.'),E('button',{class:'btn',onclick:()=>authUI('up')},'Sign up / Log in')));
+// ---- views ----
+const card=g=>E('a',{class:'card',href:'#game-'+g.id},E('div',{class:'th',style:art(g)},g.thumb?E('img',{src:url(g.thumb),alt:''}):''),E('div',{class:'ci'},g.icon?E('img',{src:url(g.icon),alt:''}):'',E('div',{},E('b',{},g.title),E('small',{},g.author+' · '+rate(g)+' · '+n(g.plays)+' plays'))));
+async function home(m){const q=$('#q').value.trim().toLowerCase();let gs=await all();
+ if(!q)m.append(E('div',{class:'hero'},E('h1',{},'Discover games made by real people.'),E('p',{},'Browse, play and publish browser games. No email needed, just a username.'),E('button',{class:'btn',onclick:()=>location.hash='upload'},'Publish a game')));
+ if(q)gs=gs.filter(g=>(g.title+g.author+g.genre).toLowerCase().includes(q));
+ if(!gs.length)return m.append(E('div',{class:'empty'},E('h2',{},q?'No games match':'No games yet'),E('p',{class:'mu'},q?'Try another search.':'PLAYME only shows real, uploaded games. Be the first to publish one.')));
+ const row=(t,a)=>{m.append(E('h2',{class:'sec'},t),E('div',{class:'grid'},...a.slice(0,12).map(card)))};
+ if(q)row('Results',gs);else{row('Fresh releases',[...gs].sort((a,b)=>b.created-a.created));if(gs.some(g=>g.plays))row('Most played',[...gs].sort((a,b)=>b.plays-a.plays))}}
+async function gamePage(m,id){const g=await get(id);if(!g)return m.append(E('div',{class:'empty'},'Game not found.'));const my=me&&g.votes[me.key]||0;
+ const vote=async v=>{if(!me)return authUI('in');const f=await get(id);if(f.votes[me.key]===v)delete f.votes[me.key];else f.votes[me.key]=v;await put(f);route()};
+ const media=E('div',{class:'media',style:art(g)},g.trailer?E('video',{src:url(g.trailer),controls:'',playsinline:'',preload:'metadata',poster:g.thumb?url(g.thumb):''}):g.thumb?E('img',{src:url(g.thumb),alt:''}):'');
+ m.append(E('div',{class:'gp'},media,E('div',{class:'box'},E('div',{class:'row'},g.icon?E('img',{class:'ic',src:url(g.icon),alt:''}):'',E('div',{},E('h1',{},g.title),E('span',{class:'mu'},'by '+g.author))),
+  E('div',{class:'row',style:'margin:14px 0'},E('span',{class:'tag'},g.genre),g.fp?E('span',{class:'tag'},'First-person · mouse lock'):'',E('span',{class:'tag'},n(g.plays)+' plays'),E('span',{class:'tag'},rate(g))),
+  E('div',{class:'row'},E('button',{class:'btn big',onclick:()=>play(g)},'Play'),E('button',{class:'btn ghost',style:my>0?'background:var(--ac);color:#fff':'',onclick:()=>vote(1)},'Like  '+L(g)),E('button',{class:'btn ghost',style:my<0?'background:var(--ac);color:#fff':'',onclick:()=>vote(-1)},'Dislike  '+D(g))),
+  E('p',{style:'white-space:pre-wrap'},g.desc||'No description yet.'))))}
+const inj=fp=>'<script>document.addEventListener("pointerlockerror",()=>parent.postMessage("pm-lockerr","*"));'+(fp?'document.addEventListener("click",()=>{if(!document.pointerLockElement){const c=document.querySelector("canvas")||document.body;try{c.requestPointerLock()}catch(e){parent.postMessage("pm-lockerr","*")}}},true);':'')+'<\/script>';
+function play(g){const t0=Date.now();get(g.id).then(x=>{x.plays++;return put(x)});
+ const fr=E('iframe',{sandbox:'allow-scripts allow-pointer-lock allow-forms allow-modals allow-popups',allow:'fullscreen; pointer-lock; autoplay; gamepad; accelerometer; gyroscope'});
+ let src=g.html;{const i=src.lastIndexOf('</body>'),J=inj(g.fp);src=i<0?src+J:src.slice(0,i)+J+src.slice(i)}fr.srcdoc=src;fr.onload=()=>fr.focus();
+ const hint=E('span',{class:'hint'}),stage=E('div',{class:'stage'},fr);
+ const lk=()=>hint.textContent=document.pointerLockElement?'Mouse locked · press ESC to release it':g.fp?'Click inside the game to lock your mouse · ESC releases it':'Click the game to start';lk();
+ document.addEventListener('pointerlockchange',lk);const mg=e=>{if(e.data=='pm-lockerr')hint.textContent='Mouse lock was blocked here. Press the New tab button to play with full mouse lock.'};addEventListener('message',mg);
+ const close=()=>{document.removeEventListener('pointerlockchange',lk);removeEventListener('message',mg);document.exitPointerLock?.();if(document.fullscreenElement)document.exitFullscreen();ov.remove();
+  const us=ls.get('pm_users',{}),u=me&&us[me.key];if(u){u.secs=(u.secs||0)+Math.round((Date.now()-t0)/1e3);u.played=(u.played||0)+1;ls.set('pm_users',us)}route()};
+ const ov=E('div',{class:'player'},E('div',{class:'pbar'},E('b',{},g.title),hint,E('button',{class:'btn ghost',onclick:()=>{const w=open(url(new Blob([src],{type:'text/html'})),'_blank');if(!w)toast('Allow pop-ups to open a new tab')}},'New tab'),E('button',{class:'btn ghost',onclick:()=>stage.requestFullscreen?.()},'Fullscreen'),E('button',{class:'btn',onclick:close},'Exit')),stage);document.body.append(ov)}
+async function stats(m){if(!me)return gate(m,'Log in to see your stats');const mine=(await all()).filter(g=>g.akey==me.key),u=ls.get('pm_users',{})[me.key]||{},sum=f=>mine.reduce((a,g)=>a+f(g),0);
+ const tl=[['Games published',mine.length],['Total plays on your games',n(sum(g=>g.plays))],['Likes received',sum(L)],['Games you played',u.played||0],['Time you played',Math.round((u.secs||0)/60)+' min']];
+ m.append(E('h2',{class:'sec',style:'margin-top:0'},'Your stats'),E('div',{class:'tiles'},...tl.map(([a,b])=>E('div',{class:'tile'},E('b',{},''+b),E('small',{},a)))));
+ if(!mine.length)return m.append(E('div',{class:'empty'},'You have not published anything yet.'));
+ m.append(E('div',{class:'tw'},E('table',{},E('tr',{},...['Game','Plays','Likes','Dislikes','Rating',''].map(h=>E('th',{},h))),...mine.map(g=>E('tr',{},E('td',{},E('a',{href:'#game-'+g.id},g.title)),E('td',{},''+g.plays),E('td',{},''+L(g)),E('td',{},''+D(g)),E('td',{},rate(g)),E('td',{},E('button',{class:'btn ghost',onclick:async()=>{await del(g.id);route()}},'Delete')))))))}
+function upload(m){if(!me)return gate(m,'Log in to publish a game');const f={},pv={};
+ const fld=(k,l,el,h)=>{f[k]=el;return E('label',{},l,el,h?E('small',{},h):'')};
+ const file=(k,l,acc,h,img)=>{const el=E('input',{type:'file',accept:acc}),p=E('img',{class:'pv'});if(img)el.onchange=()=>{p.src=url(el.files[0])};f[k]=el;return E('label',{},l,el,img?p:'',E('small',{},h))};
+ const genre=E('select',{},...['Action','Adventure','Shooter','Racing','Puzzle','Simulator','Horror','Other'].map(x=>E('option',{},x)));f.genre=genre;
+ const fp=E('input',{type:'checkbox'});f.fp=fp;
+ const files=[file('icon','Icon (square)','image/*','PNG or JPG, under 5 MB',1),file('thumb','Thumbnail (16:9)','image/*','Shown on the home page',1),file('trailer','Trailer video (optional)','video/*','MP4 or WebM, under 100 MB'),file('game','Game file','.html,text/html','A single self-contained .html game')];
+ m.append(E('h2',{class:'sec',style:'margin-top:0'},'Publish a game'),E('div',{class:'f'},fld('title','Title',E('input',{maxlength:'60',placeholder:'My awesome game'})),fld('desc','Description',E('textarea',{rows:'4',maxlength:'1000'})),E('label',{},'Genre',genre),...files,
+  E('label',{class:'chk'},fp,'First-person game (locks the mouse on click, ESC releases it)'),
+  E('button',{class:'btn big',onclick:async e=>{const t=f.title.value.trim(),I=f.icon.files[0],T=f.thumb.files[0],V=f.trailer.files[0],G=f.game.files[0];
+   if(!t)return toast('Add a title');if(!I||!T)return toast('Icon and thumbnail are required');if(!G)return toast('Add your game .html file');
+   if(I.size>5e6||T.size>5e6)return toast('Images must be under 5 MB');if(V&&V.size>1e8)return toast('Trailer must be under 100 MB');if(G.size>15e6)return toast('Game file is too big');
+   const html=await G.text();if(!/<(html|script|canvas|body)/i.test(html))return toast('That does not look like an HTML game');e.target.disabled=true;
+   const g={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:t,desc:f.desc.value.trim(),genre:genre.value,fp:fp.checked,author:me.name,akey:me.key,created:Date.now(),plays:0,votes:{},icon:I,thumb:T,trailer:V||null,html};
+   try{await put(g)}catch{e.target.disabled=false;return toast('Could not save. Browser storage may be full.')}toast('Published!');location.hash='game-'+g.id}},'Publish')))}
+async function route(){const h=location.hash.slice(1)||'home';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==h));const m=$('#app');m.replaceChildren();
+ try{if(h.startsWith('game-'))await gamePage(m,h.slice(5));else await({home,stats,upload}[h]||home)(m)}catch(e){m.append(E('div',{class:'empty'},'Storage is unavailable in this browser, so games cannot load.'))}}
+$('#q').oninput=()=>{if(location.hash.slice(1)&&location.hash!='#home')location.hash='home';else route()};
+addEventListener('hashchange',route);head();
+open().then(d=>{db=d}).catch(()=>{}).finally(route);
+</script></body></html>
